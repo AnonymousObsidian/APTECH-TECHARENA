@@ -1,0 +1,41 @@
+# Topic|Question|Correct answer|Wrong|Wrong|Wrong
+Networking|Which OSI layer does a router mainly work at?|Network|Data Link|Transport|Session
+Networking|How many usable hosts are in a /27 IPv4 subnet?|30|32|62|14
+Networking|Which protocol maps an IPv4 address to a MAC address?|ARP|DNS|DHCP|ICMP
+Networking|Which port does HTTPS use by default?|443|80|22|53
+Networking|How long is an IPv6 address?|128 bits|32 bits|64 bits|48 bits
+Cisco|Which command enters global configuration mode?|configure terminal|enable|show running-config|line console 0
+Cisco|What does a trunk link carry?|Traffic for multiple VLANs|Only management traffic|Only one access VLAN|Only routing updates
+Cisco|Which command saves the running configuration?|copy running-config startup-config|copy startup-config running-config|show startup-config|reload
+Cisco|Which table does a switch use to forward frames?|MAC address table|Routing table|ARP cache|NAT table
+Linux and Windows|Which Linux command changes file permissions?|chmod|chown|grep|pwd
+Linux and Windows|Which Windows tool shows system and security logs?|Event Viewer|Device Manager|Disk Management|Task Scheduler
+Linux and Windows|Which command schedules recurring jobs on Linux?|crontab|systemctl|journalctl|useradd
+TryHackMe Skills|Which Nmap option detects service versions?|-sV|-sn|-O|-Pn
+TryHackMe Skills|What is OSINT?|Intelligence from public sources|An intrusion prevention system|An operating system kernel|A type of encryption
+TryHackMe Skills|Which Wireshark display filter shows only DNS?|dns|port.dns|show dns|udp.name
+Hack The Box Skills|What must you have before testing a system?|Written authorisation|A public IP address|A faster computer|An admin account
+Hack The Box Skills|What is privilege escalation?|Gaining higher permissions than granted|Encrypting a disk|Scanning for open ports|Sending phishing email
+Hack The Box Skills|Which tool is used to find hidden web directories?|Gobuster|Aircrack-ng|Bitwarden|Autopsy
+CEH|Which phase normally comes first in ethical hacking?|Reconnaissance|Exploitation|Maintaining access|Reporting
+CEH|Which attack sends forged ARP replies on a LAN?|ARP spoofing|SQL injection|Smishing|Brute force
+CEH|What does CVSS measure?|Severity of a vulnerability|Network speed|Password length|Encryption key size
+CEH|Which flaw lets input change a database query?|SQL injection|Cross-site scripting|Directory listing|Clickjacking
+Security+|What does the CIA triad stand for?|Confidentiality, Integrity, Availability|Control, Identity, Access|Cyber, Internet, Application|Confidentiality, Inspection, Audit
+Security+|Which is a one-way function?|Hashing|Symmetric encryption|Asymmetric encryption|Encoding with Base64
+Security+|Which is an example of MFA?|Password plus authenticator app|Password plus PIN|Two passwords|Username plus password
+Security+|Least privilege means giving users|Only the access their job needs|Admin rights by default|The same access for all|No access to any system
+Blue Team|Which tool is a SIEM/XDR platform?|Wazuh|Metasploit|Gobuster|PuTTY
+Blue Team|What follows containment in incident response?|Eradication|Preparation|Identification|Reconnaissance
+Blue Team|What can an IPS do that a passive IDS cannot?|Block traffic inline|Write alerts|Inspect packets|Use signatures
+Red Team|What is a phishing attack?|Tricking people with fake messages|Flooding a server with traffic|Guessing keys offline|Patching a system
+Red Team|Which is a well-known exploitation framework?|Metasploit|Wazuh|pfSense|VirusTotal
+Red Team|What defines what testers may and may not touch?|Scope and rules of engagement|The routing table|The SIEM dashboard|The CVE list
+Purple Team|What is the main goal of purple teaming?|Attack and defence improving together|Replacing the blue team|Testing without permission|Only writing policy
+Purple Team|Which framework maps attacker tactics and techniques?|MITRE ATT&CK|OSI model|TCP/IP model|CIDR
+Pakistan Cyber Law|Which year was PECA enacted?|2016|2002|2021|1996
+Pakistan Cyber Law|Which law recognises digital signatures and e-contracts?|Electronic Transactions Ordinance 2002|Pakistan Telecom Act 1996|National Cyber Security Policy 2021|SBP IT Security Guidelines
+Pakistan Cyber Law|Which agency now investigates cybercrime?|NCCIA|PTA|PKCERT|MoITT
+Pakistan Cyber Law|Who regulates ISPs and blocks unlawful content?|PTA|SBP|PKCERT|NADRA
+Pakistan Cyber Law|Who coordinates national cyber incident response?|PKCERT|SBP|PEMRA|NADRA
+Pakistan Cyber Law|Registering a SIM with a stolen CNIC is|Identity theft|Spamming|Cyber terrorism|A licensing error

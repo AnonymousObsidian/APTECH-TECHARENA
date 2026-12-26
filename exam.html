@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exam portal - APTECH TECHARENA</title>
+<style>
+:root{--bg:#f3f5fb;--card:#fff;--ink:#0d1b47;--line:#dde3f1;--hi:#fdb017;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#080d24;--card:#121a3d;--ink:#eef1ff;--line:#2a356a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+header{background:linear-gradient(120deg,#000 30%,#0d1b47);color:#fff;border-bottom:5px solid var(--hi);padding:12px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header img{height:64px;background:#fff;padding:5px;border-radius:8px}header b{font-size:1.8rem;letter-spacing:.04em}
+main{max-width:820px;margin:auto;padding:20px}footer{text-align:center;padding:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px;box-shadow:0 8px 24px #0d1b4714;overflow-x:auto}
+input,textarea,button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:10px;padding:11px;background:var(--card)}
+input:not([type=checkbox]),textarea{width:100%;margin:4px 0 10px}
+button,.btn{cursor:pointer;background:var(--hi);color:#111;border:0;font-weight:700}
+.opt{display:block;width:100%;text-align:left;margin:10px 0;color:#fff;font-size:1.1rem;padding:16px;background:#2456c9;border:4px solid transparent}
+.opt:nth-of-type(2){background:#b23a48}.opt:nth-of-type(3){background:#7a4bb5}.opt:nth-of-type(4){background:#0f7c7c}
+.opt.sel{border-color:var(--hi)}.opt.ok{background:#14803c;border-color:#7ee2a0}button:disabled{cursor:default}
+.code{font-size:3.8rem;font-weight:900;letter-spacing:.15em;text-align:center}
+.podium{display:flex;gap:10px;align-items:end;text-align:center}.podium div{flex:1;background:#0d1b47;color:#fff;border-top:6px solid var(--hi);border-radius:10px 10px 0 0;padding:12px;min-width:0;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid var(--line);text-align:left}label{display:block}
+.dim{opacity:.45}.hero{text-align:center;background:linear-gradient(135deg,#000,#0d1b47 55%,#2456c9);color:#fff;border-radius:20px;padding:30px 20px;margin-bottom:-24px}
+.hero h1{margin:0;font-size:2.2rem}.login{max-width:440px;margin:0 auto 20px;position:relative;border-top:6px solid var(--hi);text-align:center}.login input,.login button{width:100%;text-align:center;font-size:1.1rem}#c::placeholder{font-size:1.1rem;letter-spacing:normal}#c{font-size:2rem;letter-spacing:.25em;font-weight:800}select{font:inherit;padding:11px;border-radius:10px}
+
+body{font-family:"Segoe UI",Inter,system-ui,sans-serif}header{box-shadow:0 2px 12px #0004;border-bottom-width:3px}header b{font-size:1.45rem;font-weight:700;letter-spacing:.1em}
+.card{border-radius:8px;box-shadow:0 2px 10px #0d1b4712}h2{font-size:1.3rem;margin-top:0;padding-bottom:8px;border-bottom:2px solid var(--line)}
+input,textarea,button,.btn{border-radius:6px}button{transition:filter .15s,transform .15s}button:not(:disabled):hover{filter:brightness(1.08);transform:translateY(-1px)}
+input:focus,textarea:focus,button:focus-visible{outline:3px solid #2456c955}.hero{border-radius:8px}footer{font-size:.85rem;opacity:.7;letter-spacing:.05em}
+</style>
+<header><img src="/logo.png" alt="Aptech Learning"><b>⚡ APTECH TECHARENA</b></header><main id="app"></main><footer>Made by Eclipxor</footer><script src="/cert.js"></script><script>
+const app=document.getElementById('app'),S=sessionStorage,$=id=>document.getElementById(id),admin=location.hash==='#admin';
+const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const call=async d=>(await fetch('/api',{method:'POST',body:JSON.stringify({token:S.token,xt:S.xt,...d})})).json();
+const card=h=>`<div class="card">${h}</div>`;
+const read=f=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.readAsDataURL(f)});
+let data,paper,timer,busy=Promise.resolve();
+onhashchange=()=>location.reload();
+function login(){app.innerHTML=`<div class="card login"><h2>📝 Exam login</h2><input id="id" placeholder="Student ID"><input id="pw" type="password" placeholder="Password"><button onclick="signIn()">Log in</button><p><a href="/">Back to quiz</a></p></div>`}
+async function signIn(){const r=await call({action:'x_login',id:$('id').value,password:$('pw').value});if(r.error)return alert(r.error);S.xt=r.xt;home()}
+function out(){delete S.xt;login()}
+async function home(){
+  clearInterval(timer);paper=null;
+  if(admin){if(!S.token){app.innerHTML=card('<p>Please do the <a href="/#admin">staff login</a> first, then open the Exam portal link.</p>');return}return manage({action:'x_list'})}
+  if(!S.xt)return login();
+  data=await call({action:'x_mylist'});if(data.logout)return out();
+  app.innerHTML=card(`<h2>Welcome, ${esc(data.name)}</h2><button onclick="out()">Log out</button>`)+(data.exams.map((e,i)=>card(`<h3>${esc(e.title)}</h3><p>${e.count} questions, ${e.minutes} minutes, pass mark ${e.pass}%</p>`+(e.status==='done'?`<p><b>${e.passed?'✅ Passed':'❌ Not passed'}: ${e.percent}% (${e.correct}/${e.count})</b></p>${e.passed?`<button onclick="exCert(${i})">🎓 Certificate</button> <button onclick="exBadge(${i})">🏅 Badge</button>`:''}`:`<button onclick="start('${e.eid}')">${e.status==='running'?'Continue':'Start'} exam</button>`))).join('')||card('No exam is open right now.'));
+}
+async function exCert(i){const e=data.exams[i],c=data.cert;save(await drawCert(c,c.exam,data.name,e.title,[`Result: ${e.percent}% (pass mark ${e.pass}%)`,'Date: '+e.done,'Certificate ID: '+e.cert_id]),'certificate.png')}
+function exBadge(i){const e=data.exams[i];save(badge(e.percent>=90?'Gold':e.percent>=75?'Silver':'Bronze',e.title),'badge.png')}
+async function start(eid){
+  if(!confirm('The timer keeps running once you start. One attempt only. Start now?'))return;
+  const r=await call({action:'x_mystart',eid});if(!r.paper)return home();paper=r;const end=Date.now()+r.left*1000;
+  app.innerHTML=card(`<h2>${esc(r.title)}</h2><h3 id="clock" style="position:sticky;top:0"></h3>`)+r.paper.map((q,n)=>card(`<p><b>${n+1}. ${esc(q.q)}</b></p>${q.options.map((o,k)=>`<label><input type="radio" name="q${q.i}" ${r.answers[q.i]===o?'checked':''} onchange="pick(${n},${k})"> ${esc(o)}</label>`).join('')}`)).join('')+'<button onclick="confirm(\'Submit your exam?\')&&submit()">Submit exam</button>';
+  const tick=()=>{const s=Math.max(0,Math.round((end-Date.now())/1000));$('clock').textContent=`⏱️ ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;if(!s)submit()};timer=setInterval(tick,1000);tick();
+}
+function pick(n,k){const q=paper.paper[n];paper.answers[q.i]=q.options[k];busy=busy.then(()=>call({action:'x_mysave',eid:paper.eid,answers:paper.answers})).catch(()=>alert('Not saved. Check your network.'))}
+async function submit(){if(!paper)return;clearInterval(timer);const p=paper;paper=null;await busy;await call({action:'x_mysubmit',eid:p.eid,answers:p.answers});home()}
+async function manage(req){
+  const r=await call(req);if(r.logout){delete S.token;return home()}if(r.error)return alert(r.error);data=r;if(r.msg)alert(r.msg);
+  app.innerHTML=card(`<p><a href="/#admin">← Quiz admin</a></p><h2>🪪 Student IDs</h2><p>One per line: ID,Full name,Password (6+ characters). Same ID again resets it.</p><textarea id="st" rows="4" placeholder="apt001,Sara Khan,pass4821"></textarea><button onclick="manage({action:'x_students',text:$('st').value})">Save IDs</button>${Object.entries(r.students).map(([i,n])=>`<p>${esc(i)}: ${esc(n)} <button onclick="confirm('Remove this ID?')&&manage({action:'x_delstudent',id:'${esc(i)}'})">Remove</button></p>`).join('')}`)
+  +card(`<h2>📤 New exam</h2><p><a href="/Demo_Exam.xlsx" download>Download the demo exam Excel file</a></p><input id="title" placeholder="Exam title">Minutes<input id="min" type="number" value="30">Pass mark %<input id="mark" type="number" value="60"><input id="file" type="file" accept=".xlsx,.csv"><button onclick="create()">Upload exam</button>`)
+  +r.exams.map(e=>card(`<h3>${esc(e.title)} (${e.count} questions) ${e.open?'🟢 Open':'🔴 Closed'}</h3><button onclick="manage({action:'x_toggle',eid:'${e.eid}'})">${e.open?'⏹️ End exam for new students':'▶️ Open'}</button> <button onclick="confirm('Delete exam and results?')&&manage({action:'x_delete',eid:'${e.eid}'})">Delete</button> <button onclick="csv('${e.eid}')">Results CSV</button><table>${e.results.map(x=>`<tr><td>${esc(x.id)}</td><td>${esc(x.name)}</td><td>${x.done?x.percent+'% '+(x.passed?'✅':'❌')+' '+x.cert_id:'⏳ In progress'}</td><td><button onclick="confirm('Allow a new attempt?')&&manage({action:'x_reset',eid:'${e.eid}',id:'${esc(x.id)}'})">Reset</button></td></tr>`).join('')}</table>`)).join('')
+  +card(`<h2>🎨 Certificate editor</h2>${Object.entries({quiz:'Quiz winner title',part:'Participation title',exam:'Exam title',line:'Presentation line',sign1:'Left signature label',name1:'Left signer name',sign2:'Right signature label',name2:'Right signer name',border:'Border colour',accent:'Accent colour'}).map(([k,l])=>`${l}<input id="c_${k}" ${k==='border'||k==='accent'?'type="color"':''} value="${esc(r.cert[k])}">`).join('')}<button onclick="preview()">Preview</button> <button onclick="manage({action:'x_savecert',cert:certForm()})">Save design</button><img id="pv" style="width:100%">`);
+}
+async function create(){const f=$('file').files[0];if(!f||f.size>2e6)return alert('Choose a file under 2 MB.');manage({action:'x_create',title:$('title').value,minutes:$('min').value,pass:$('mark').value,data:await read(f)})}
+const certForm=()=>Object.fromEntries(Object.keys(data.cert).map(k=>[k,$('c_'+k)?.value??data.cert[k]]));
+async function preview(){const c=certForm();$('pv').src=await drawCert(c,c.exam,'Student Name','Sample Exam',['Result: 90%','Date: today'])}
+function csv(eid){const e=data.exams.find(x=>x.eid===eid),rows=[['ID','Name','Percent','Passed','Date','Certificate ID'],...e.results.map(x=>[x.id,x.name,x.percent,x.passed,x.done,x.cert_id])];
+  save(URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\n')])),'exam-results.csv')}
+home();
+</script></html>
